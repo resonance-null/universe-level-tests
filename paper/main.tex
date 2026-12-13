@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{accent}{HTML}{006861}
+\definecolor{rulegray}{HTML}{BCCED1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Minimum test sets for universe level expressions},pdfauthor={Resonance Null}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\im}{\operatorname{imax}}
+\newcommand{\su}{\operatorname{supp}}
+\newcommand{\id}{\mathbf{1}}
+\newcommand{\boxlead}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\unit}[2]{\noindent{\small\sffamily\bfseries\color{accent}#1}\enspace
+  {\Large\bfseries\color{ink}#2}\par\nobreak\medskip}
+\newcommand{\stamp}[1]{{\footnotesize\sffamily\color{accent}#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\stamp{RESONANCE NULL}\hfill
+ \stamp{MINIMUM TEST SETS\quad / \quad RESEARCH NOTE}}
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\stamp{FORMAL METHODS\qquad 13 DEC 2026}\hfill
+  \stamp{PREPRINT\qquad \thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\raggedbottom
+\begin{document}
+{\color{rulegray}\hrule height 0.6pt}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink}Minimum test sets for universe level expressions\par}
+{\sffamily\textcolor{accent}{Resonance Null}\hspace{1em}Project contact\enspace Artur Onysko}\par
+\medskip
+\textbf{Abstract.}
+How many natural-number assignments suffice to distinguish every pair of inequivalent universe level expressions?
+For $n\ge1$ variables and successor depth at most $D$, the exact minimum is $n2^{n-1}$ plus $0$, $1$, or $2^n$ according as $D=0$, $D=1$, or $D\ge2$.
+We characterize all complete fixed suites by disjoint regions of the input space. Each region is the exact disagreement set of an explicit pair of expressions. A Lean~4 formalization proves the characterization and the optimum. The bound concerns suites chosen before seeing the expressions.
+
+\boxlead{One point among infinitely many}
+Write $\im(a,0)=0$ and $\im(a,b)=\max(a,b)$ for $b>0$. Consider
+\[
+ f(x,y)=\max(x,y),\qquad
+ g(x,y)=\max\bigl(f(x,y),\im(\im(2,x),y)\bigr).
+\]
+If $x$ or $y$ vanishes, the extra term contributes at most $f(x,y)$. For positive $x,y$ it contributes $\max(2,x,y)$. Thus $f$ and $g$ differ only at $(1,1)$. Omitting that one point defeats even the suite of \emph{all other} natural inputs.
+
+For two variables at successor depth at most two, there are eight disjoint requirements. The table gives one choice of representatives.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Required inputs or regions & Representatives & Count\\
+\midrule
+All binary points & $(0,0),(1,0),(0,1),(1,1)$ & 4\\
+Axis, positive entry $>2$ & $(4,0),(0,4)$ & 2\\
+Both positive, $|x-y|>2$, one per ordering & $(4,1),(1,4)$ & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row contributes two regions, one for each possible larger coordinate. The eight displayed points determine equivalence for expressions of arbitrary size subject to the depth bound. Every seven-point suite misses a required region.
+
+\boxlead{Model and scope}
+Terms use $0$, variables, successor, $\max$, and $\im$, following the numerical interpretation of Lean universe levels \cite{ref}. Depth is the largest number of successors on a root-to-leaf path. The numeral $k$ abbreviates $k$ successors of zero. We allow all finite terms of depth at most $D$. A fixed set $T\subseteq\N^n$ is \emph{complete} if any two such terms agreeing on $T$ agree on $\N^n$, with $0\in\N$. The result gives no time lower bound for algorithms that inspect the syntax or select tests for a particular pair.
+
+\boxlead{Where this fits}
+G\'eran~\cite{geran} decides equivalence via canonical forms. Definitions~31 and~32 there already use binary assignments and assignments with one large coordinate to compare sublevels. Our question is whether \emph{every} complete fixed suite has to sample particular parts of the input space. We answer it by constructing a separating pair for each required region.
+
+\newpage
+\unit{01}{Characterization and upper bound}
+Write $[n]=\{1,\ldots,n\}$ and $S(x)=\{i:x_i>0\}$. Let $b_S$ be the indicator vector of $S$. Use the convention $\max\varnothing=0$. Define, for $i\in S\subseteq[n]$,
+\[
+ R_{S,i}=\bigl\{x:S(x)=S,\quad x_i>D+\max_{j\ne i}x_j\bigr\}.
+\]
+\textbf{Theorem 1 (characterization).}
+A fixed suite is complete if and only if it meets every $R_{S,i}$ and contains each point in
+\[
+ B_D =
+ \begin{cases}
+  \varnothing & D=0,\\
+  \{0^n\} & D=1,\\
+  \{b_S:S\subseteq[n]\} & D\ge2.
+ \end{cases}
+\]
+\textbf{Theorem 2 (minimum size).}
+The minimum is
+\[
+ \boxed{\quad m(n,D)=n2^{n-1}+|B_D|.\quad}
+\]
+A suite attaining the bound consists of $B_D$ and one point for each $(S,i)$ obtained by replacing coordinate $i$ of $b_S$ by $D+2$.
+
+\boxlead{Proof of sufficiency}
+Fix a support $S$. Structural induction shows that whether a term evaluates to zero is constant on that support. A successor is positive, a maximum is zero exactly when both arguments vanish, and an $\im$ is zero exactly when its second argument vanishes. Hence each $\im$ either yields zero throughout the support or acts as maximum there.
+
+Every term on that support can therefore be written as
+\[
+  \max\bigl(\{c\}\cup\{x_i+a_i:i\in A\}\bigr),
+  \qquad A\subseteq S,\qquad 0\le c,a_i\le D.
+\]
+Variables outside the support contribute zero. A successor raises the offsets by one. A maximum takes the union of the atoms, retaining the largest offset for each repeated variable. A zero constant may be inserted without changing the value.
+
+At a point in $R_{S,i}$ every atom other than the one indexed by $i$ is strictly below $x_i$. The observed value determines whether $i$ occurs, and if so determines $a_i$ by subtraction. Thus agreement on one point in each required region forces the same variable part on $S$.
+
+If the terms agree at $b_S$, they agree on the entire support. Indeed the common variable part is nondecreasing from its minimum at $b_S$, so any difference of constants masked there stays masked. At depth zero the constant is always zero. At depth one on nonempty supports any active variable atom already dominates the constant. When neither term has an active variable, any region test on the support compares both constants directly. The origin is the only additional point needed at depth one.\hfill$\square$
+
+\boxlead{Why the depth matters}
+Increasing $D$ widens the possible range of offsets. The chosen large coordinate must grow to expose a variable, but the number of required tests stops growing at depth two. All possible supports then already have a binary test.
+
+\newpage
+\unit{02}{Why every region is necessary}
+To force a test in a region, we exhibit two terms that differ throughout that region and agree everywhere else. This proves necessity even for tests outside the small cube used by the construction.
+
+Write $M_A=\max_{j\in A} x_j$. Let $G_A(z)$ apply $u\mapsto\im(u,x_j)$ successively to $z$ for each $j\in A$ in increasing order. In particular $G_\varnothing(z)=z$. If every tested variable is positive, the result is $\max(z,M_A)$. Otherwise a zero erases the seed and the result is at most $M_A$. The operation introduces no successors.
+
+\boxlead{One pair for each marked support}
+For $i\in S$, put $U=[n]\setminus S$ and $V=[n]\setminus\{i\}$. Define
+\[
+  f=\max\bigl(D+M_V,\,\im(x_i,M_U)\bigr),\qquad
+  g=\max\bigl(f,\,G_{S\setminus\{i\}}(x_i)\bigr).
+\]
+Here $D+M_V$ means $D$ successive applications of successor. Both terms have depth at most $D$.
+
+If a variable outside $S$ is positive, then $f\ge x_i$ and $f\ge M_V$, so $g=f$. If any variable in $S\setminus\{i\}$ vanishes, the seed is erased and again $g=f$. In all other cases $f=D+M_V$ and the extra term raises the value precisely when $x_i>D+M_V$. This inequality also forces $x_i>0$. Hence $\{x:f(x)\ne g(x)\}=R_{S,i}$.
+
+\boxlead{One pair for each required binary point}
+At depth one, $M_{[n]}$ and $\max(1,M_{[n]})$ disagree only at the origin. At depth at least two take any $S\subseteq[n]$ and use
+\[
+  f=\max\bigl(1,M_{[n]},\im(2,M_{[n]\setminus S})\bigr),\qquad
+  g=\max\bigl(f,G_S(2)\bigr).
+\]
+The seed $2$ raises the answer exactly when every member of $S$ is positive, every other variable is zero and no variable exceeds $1$. This isolates $b_S$, including the case $S=\varnothing$. This proves necessity and completes Theorem~1.
+
+\boxlead{Counting the requirements}
+Different supports are disjoint. Within a support, a point in $R_{S,i}$ has $i$ as its unique largest coordinate. The extra binary points lie outside the regions at the depths where they are required. Each of the $n$ indices belongs to $2^{n-1}$ supports. The requirements are therefore pairwise disjoint and give the lower bound in Theorem~2. Its displayed construction hits each exactly once, proving equality.\hfill$\square$
+
+\boxlead{Corollary. A sharp bound on the coordinates}
+For $n\ge2$ the smallest $H$ such that a complete suite fits inside $\{0,\ldots,H\}^n$ is $D+2$. Indeed, take a support containing two indices. A peak in it must exceed a positive coordinate by more than $D$, so it is at least $D+2$. The construction meets this bound. For $n=1$, the single peak needs only $D+1$, since there are no other positive coordinates. This illustrates why minimizing the largest coordinate and minimizing the number of tests are distinct questions.
+
+\newpage
+\unit{03}{What the finite calculation checks}
+For $n=D=2$ restrict the inputs to $Q=\{0,1,2,3,4\}^2$. The support regions with two positive coordinates force $(4,1)$ and $(1,4)$. On each axis the larger coordinate can be either $3$ or $4$. Together with the four required binary points this leaves exactly
+\[
+ \mathbf{4}\text{ complete eight-point subsets among }\binom{25}{8}=1{,}081{,}575.
+\]
+There are infinitely many optimal suites on $\N^2$. The count of four is specific to $Q$.
+
+\boxlead{Enumeration from the operations}
+The accompanying Python program starts with the tables of zero and the projections on $Q$. It closes under pointwise maximum and both orders of $\im$. At each subsequent depth it adds successors of the previous tables and closes again. Each stage terminates since entries are bounded by $4+D$. Induction on the term structure gives every table at that depth, regardless of term size.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Depth bound & Distinct tables & Minimum tests\\
+\midrule
+0 & 6 & 4\\
+1 & 52 & 5\\
+2 & 373 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+A suite distinguishes the tables if and only if it hits every inclusion-minimal nonempty pairwise difference set. The program derives those sets, checks them against the predicted regions on $Q$ and tests every eight-point subset at depth two. It checks injectivity directly on each of the four survivors. Theorem~2 supplies a complete suite inside $Q$ at each tabulated depth, so equal tables imply equal functions on $\N^2$.
+
+\boxlead{Formalization and scope}
+Lean 4.36.0 checks \texttt{LevelTests.characterization} and \texttt{LevelTests.exact\_minimum} in a standalone model with imports rooted in \texttt{Init}. The proof uses a dominant atom at a witness instead of constructing a normal form. It counts finite lists, with repetitions allowed. The only reported axioms for both results are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The table enumeration is separate. The formalization makes no claim about the correctness of a kernel implementation.
+
+The finite experiment uses a separately implemented evaluator. Both checks can still share a modeling error. A review should first compare the definitions of evaluation, depth and completeness with the question on page one. We make no priority claim.
+
+{\small\textbf{Disclosure.} OpenAI Codex developed the mathematical argument, wrote the Lean proofs and enumeration code, and drafted this note. This preprint has not undergone peer review.\par}
+\begingroup\footnotesize
+\renewcommand{\refname}{\normalsize\color{ink}References}
+\begin{thebibliography}{2}
+\setlength{\itemsep}{1pt}
+\bibitem{ref} Lean Language Reference. \href{https://lean-lang.org/doc/reference/latest/The-Type-System/Universes/}{Universes}, section on level expressions.
+\bibitem{geran} Yoan G\'eran. \href{https://doi.org/10.4230/LIPIcs.CSL.2026.39}{A Canonical Form for Universe Levels in Impredicative Type Theory}. CSL 2026, LIPIcs 363, 39:1--39:21. DOI 10.4230/LIPIcs.CSL.2026.39.
+\end{thebibliography}
+\endgroup
+\end{document}
+

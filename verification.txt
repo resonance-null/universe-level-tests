@@ -1,0 +1,45 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+D=0  distinct vectors=6  minimum tests=4
+D=1  distinct vectors=52  minimum tests=5
+D=2  distinct vectors=373  minimum tests=8
+Eight-point subsets=1081575  complete=4
+  (0, 0) (0, 1) (0, 3) (1, 0) (1, 1) (1, 4) (3, 0) (4, 1)
+  (0, 0) (0, 1) (0, 3) (1, 0) (1, 1) (1, 4) (4, 0) (4, 1)
+  (0, 0) (0, 1) (0, 4) (1, 0) (1, 1) (1, 4) (3, 0) (4, 1)
+  (0, 0) (0, 1) (0, 4) (1, 0) (1, 1) (1, 4) (4, 0) (4, 1)
+Example pairs checked against the eight minimal differences.
+Building UniverseSparseWitness
+'LevelTests.sparse_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LevelTests.sharp_bound' depends on axioms: [propext, Quot.sound]
+'LevelTests.succ_imax_identity' depends on axioms: [propext, Quot.sound]
+'LevelTests.imax_eq_max_iff' depends on axioms: [propext]
+Building Regions
+Building Separators
+Building Enumeration
+Building Minimum
+'LevelTests.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LevelTests.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Example
+'LevelTests.one_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LevelTests.point_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LevelTests.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 318766aabcfab11b9a207c38826f13cb42a71bf65fc8cc568ee00888ae4ce63c
+leanchecker
+leanchecker-paranoid
+nanoda_bin
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 2756 declarations with no errors
+lean4lean
+checked 2476 declarations
+con-leche
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 2475 declarations (--verified)
+con-ron
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 2475 declarations (--verified)
+Verification completed
