@@ -1,0 +1,49 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+depth 0 tables 6
+depth 1 tables 52
+depth 2 tables 373
+Individually identifiable with at most seven examples: 373
+B has seven nonempty disjoint disagreement regions.
+17 witnesses: 7 adaptive queries fail, 8 suffice. Removing the last witness allows 7.
+5x5 grid, depth <= 2: target-specific worst case 7, adaptive worst case 8.
+depth 0 tables 6
+depth 1 tables 52
+depth 2 tables 373
+All 373 targets uniquely determined by the rule in Teaching.lean.
+Change (2,2) to (2,1): A and A+y agree on the modified seven.
+Both transcripts give 1 1 1 4 4 2 2. Compatible functions: 1 -> 2.
+Full witness set: 8. All 17 single deletions: exactly 7 on the grid.
+Both searches agree. Every first query checked.
+Building UniverseSparseWitness
+'LevelTests.sparse_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LevelTests.sharp_bound' depends on axioms: [propext, Quot.sound]
+'LevelTests.succ_imax_identity' depends on axioms: [propext, Quot.sound]
+'LevelTests.imax_eq_max_iff' depends on axioms: [propext]
+Building Teaching
+'SevenEight.teach_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Witnesses
+Building Adaptive
+'SevenEight.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenEight.no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 d5ada5317803b0eae8ab5bef71ac7fa4062585d789de20cf9d94ee95d85ce3ff
+leanchecker
+leanchecker-paranoid
+nanoda_bin
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 2201 declarations with no errors
+lean4lean
+checked 1994 declarations
+con-leche
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 1993 declarations (--verified)
+con-ron
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 1993 declarations (--verified)
+Verification completed

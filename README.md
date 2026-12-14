@@ -4,6 +4,12 @@
 
 [Four-page research note](paper/main.pdf) · [Lean theorem](Minimum.lean) · [Test a set of points](challenge.py) · [Verification transcript](verification.txt)
 
+### What if you can choose the next test after seeing the answer?
+
+[Seven examples to teach, eight queries to identify](seven-eight/) · [Українською](seven-eight/README.uk.md) · [Play the challenge](seven-eight/play.py)
+
+A teacher who knows the rule can distinguish it with seven examples at successor depth two. A learner choosing queries adaptively still needs eight in the worst case. At every depth bound from three onward both costs are eight. The [follow-up note](seven-eight/seven-eight.pdf) gives the argument and [Lean proofs](seven-eight/Adaptive.lean).
+
 ## Try to beat eight
 
 With Python 3.10+ and no packages, pass any seven points to the following program.
